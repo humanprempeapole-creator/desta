@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce8">
+<title>BloomCV — Pembuat CV Cantik</title>
+<style>
+:root{--pink:#e88eae;--deep:#a84d75;--rose:#f8dce8;--cream:#fffaf6;--lav:#eee6f8;--ink:#493843;--muted:#8b7883}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(135deg,#fff7f8,#fffaf3 48%,#f7f0fb);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{position:relative;overflow:hidden;padding:35px 20px 42px;text-align:center;background:linear-gradient(120deg,#f7dce7,#f6eafa 55%,#fff0e6);border-bottom:1px solid #f0dce5}
+header h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,4rem);font-weight:500;letter-spacing:.03em;margin:0;color:#9d5274}header p{margin:10px auto 0;color:#795f70;max-width:520px}
+.flower{position:absolute;opacity:.55;pointer-events:none;animation:float 7s ease-in-out infinite}.f1{left:6%;top:12px;font-size:44px}.f2{right:8%;top:28px;font-size:52px;animation-delay:-2s}.f3{left:17%;bottom:8px;font-size:28px;animation-delay:-4s}.f4{right:20%;bottom:5px;font-size:32px;animation-delay:-1s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(10deg)}}
+.sparkle{position:fixed;z-index:0;pointer-events:none;opacity:.22;animation:drift 13s linear infinite;font-size:22px}@keyframes drift{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(300deg)}}
+.wrap{max-width:1180px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);gap:22px;position:relative;z-index:1}
+.panel{background:rgba(255,255,255,.86);border:1px solid #f0dce5;border-radius:22px;padding:22px;box-shadow:0 12px 35px rgba(153,91,120,.08);backdrop-filter:blur(8px)}
+h2{font-family:Georgia,serif;color:#a45176;font-size:1.55rem;font-weight:500;margin:0 0 16px}.sub{font-size:.9rem;color:var(--muted);margin:-8px 0 18px}
+label{display:block;font-size:.82rem;font-weight:650;color:#76596b;margin:12px 0 6px}
+input,textarea{width:100%;border:1px solid #ead5df;background:#fffdfd;border-radius:11px;padding:11px 12px;font:inherit;color:var(--ink);outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:#d98baa;box-shadow:0 0 0 3px #f8e5ed}textarea{min-height:78px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.section{border-top:1px solid #f2e4ea;margin-top:18px;padding-top:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:999px;padding:11px 17px;font-weight:700;font-size:.9rem;cursor:pointer;transition:transform .18s,box-shadow .18s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 16px #dca9bd55}
+.primary{background:linear-gradient(110deg,#d9789f,#b77bc8);color:white}.soft{background:#f8e7ee;color:#9d5274}.lav{background:#eee6f8;color:#775b91}
+.preview-shell{position:sticky;top:16px;align-self:start}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.preview-head h2{margin:0}
+.cv{background:white;border:1px solid #f0e4e9;border-radius:5px;min-height:720px;padding:34px 32px;box-shadow:0 15px 35px #80576b17;position:relative;overflow:hidden}
+.cv:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(#e8a2bb,#c9b2df,#f2d7b5)}
+.cv-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #f1dce5;padding-bottom:18px}
+.cv h3{font:500 2rem Georgia,serif;color:#a45176;margin:0 0 5px;overflow-wrap:anywhere}.cv .role{color:#b77b98;font-size:.94rem;font-weight:650}
+.cv .contact{font-size:.78rem;color:#806f79;line-height:1.7;margin-top:10px;overflow-wrap:anywhere}
+.avatar{width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,#f9dce8,#eee4f7);display:grid;place-items:center;color:#b36c8c;font-size:35px;flex:none;border:3px solid white;box-shadow:0 0 0 1px #edd3df}
+.cv-section{margin-top:20px}.cv-section h4{font:500 1.08rem Georgia,serif;color:#a45176;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid #f1dce5}.cv-section p{white-space:pre-wrap;line-height:1.55;font-size:.86rem;margin:0;color:#594a53;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:.76rem;padding:5px 9px;border-radius:99px;background:#fbecf2;color:#98617a}
+.entry{margin:0 0 12px}.entry strong{display:block;font-size:.88rem;color:#55434d}.entry small{display:block;color:#a4778d;margin:2px 0 4px}.entry p{font-size:.82rem}
+footer{text-align:center;color:#987e8d;padding:5px 18px 28px;font-size:.82rem}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.preview-shell{position:static}.cv{min-height:620px}}
+@media(max-width:480px){.panel{padding:17px}.grid2{grid-template-columns:1fr}.cv{padding:25px 22px}.cv h3{font-size:1.65rem}.avatar{width:65px;height:65px;font-size:28px}}
+@media print{body{background:white}.sparkle,header,.form-panel,.preview-head,footer{display:none!important}.wrap{display:block;margin:0;padding:0}.preview-shell{position:static}.panel{border:0;box-shadow:none;padding:0}.cv{box-shadow:none;border:0;min-height:auto;padding:22px 28px}.cv:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="sparkle" style="left:12%;animation-delay:-3s">✿</div><div class="sparkle" style="left:76%;animation-delay:-8s">✧</div><div class="sparkle" style="left:92%;animation-delay:-5s">❀</div>
+<header>
+  <span class="flower f1">✿</span><span class="flower f2">❀</span><span class="flower f3">✧</span><span class="flower f4">✿</span>
+  <h1>BloomCV</h1>
+  <p>Rangkai cerita dan pengalamanmu menjadi CV yang manis, rapi, dan profesional. 🌷</p>
+</header>
+<main class="wrap">
+  <section class="panel form-panel">
+    <h2>♡ Buat CV-mu</h2><p class="sub">Isi data di bawah. Pratinjau CV akan berubah otomatis.</p>
+    <label for="name">Nama lengkap</label><input id="name" placeholder="Contoh: Andini Putri" value="Nama Kamu">
+    <label for="role">Profesi / posisi yang dituju</label><input id="role" placeholder="Contoh: Fresh Graduate | Graphic Designer">
+    <div class="grid2"><div><label for="email">Email</label><input id="email" placeholder="nama@email.com"></div><div><label for="phone">Nomor telepon</label><input id="phone" placeholder="+62 812..."></div></div>
+    <label for="location">Domisili / alamat</label><input id="location" placeholder="Kota, Provinsi">
+    <div class="section"><h2>♡ Tentang Saya</h2><label for="about">Profil singkat</label><textarea id="about" placeholder="Ceritakan dirimu, keahlian, dan tujuan kariermu...">Pribadi yang antusias untuk terus belajar, mampu bekerja sama dalam tim, dan memiliki semangat untuk mengembangkan kemampuan.</textarea></div>
+    <div class="section"><h2>♡ Pendidikan</h2><label for="education">Riwayat pendidikan</label><textarea id="education" placeholder="Nama sekolah/kampus — Jurusan — Tahun">Universitas / Sekolah
+Jurusan atau program studi · Tahun</textarea></div>
+    <div class="section"><h2>♡ Pengalaman</h2><label for="experience">Pengalaman kerja, organisasi, atau magang</label><textarea id="experience" placeholder="Posisi — Tempat — Tahun&#10;Deskripsikan tanggung jawab dan pencapaianmu."></textarea></div>
+    <div class="section"><h2>♡ Keahlian</h2><label for="skills">Pisahkan keahlian dengan koma</label><input id="skills" placeholder="Komunikasi, Microsoft Office, Canva, teamwork"></div>
+    <div class="section"><h2>♡ Bahasa & lainnya</h2><label for="languages">Bahasa yang dikuasai</label><input id="languages" placeholder="Bahasa Indonesia, English">
+      <label for="extra">Sertifikat / penghargaan / informasi tambahan</label><textarea id="extra" placeholder="Nama sertifikat atau pencapaian (opsional)"></textarea>
+    </div>
+    <div class="actions"><button class="primary" onclick="window.print()">♡ Unduh / Cetak CV</button><button class="soft" onclick="resetForm()">Kosongkan form</button><button class="lav" onclick="saveData()">Simpan di perangkat</button></div>
+  </section>
+  <section class="preview-shell">
+    <div class="preview-head"><h2>Pratinjau CV ✿</h2><span style="font-size:.78rem;color:#98788a">Live preview</span></div>
+    <div class="panel" style="padding:12px">
+      <article class="cv" id="cv">
+        <div class="cv-top"><div><h3 id="v-name">Nama Kamu</h3><div class="role" id="v-role">Profesi / Posisi</div><div class="contact" id="v-contact">Email · Telepon · Domisili</div></div><div class="avatar">✿</div></div>
+        <section class="cv-section"><h4>Profil</h4><p id="v-about"></p></section>
+        <section class="cv-section"><h4>Pendidikan</h4><p id="v-education"></p></section>
+        <section class="cv-section"><h4>Pengalaman</h4><p id="v-experience"></p></section>
+        <section class="cv-section"><h4>Keahlian</h4><div class="tags" id="v-skills"></div></section>
+        <section class="cv-section"><h4>Bahasa</h4><p id="v-languages"></p></section>
+        <section class="cv-section"><h4>Sertifikat & Informasi Tambahan</h4><p id="v-extra"></p></section>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>Dibuat dengan hati dan sedikit kelopak bunga 🌸 · BloomCV</footer>
+<script>
+const fields=['name','role','email','phone','location','about','education','experience','skills','languages','extra'];
+function val(id){return document.getElementById(id).value.trim()}
+function put(id,text){document.getElementById(id).textContent=text||'—'}
+function update(){
+ put('v-name',val('name')||'Nama Kamu');put('v-role',val('role')||'Profesi / Posisi');
+ const contact=[val('email'),val('phone'),val('location')].filter(Boolean).join('  •  ');
+ put('v-contact',contact||'Email  •  Telepon  •  Domisili');
+ put('v-about',val('about'));put('v-education',val('education'));put('v-experience',val('experience'));put('v-languages',val('languages'));put('v-extra',val('extra'));
+ const box=document.getElementById('v-skills');box.innerHTML='';
+ val('skills').split(',').map(x=>x.trim()).filter(Boolean).forEach(s=>{const t=document.createElement('span');t.className='tag';t.textContent=s;box.appendChild(t)});
+}
+fields.forEach(id=>document.getElementById(id).addEventListener('input',update));
+function saveData(){const data={};fields.forEach(id=>data[id]=val(id));localStorage.setItem('bloomcv-data',JSON.stringify(data));alert('Data CV tersimpan di perangkat ini. 🌷')}
+function resetForm(){if(!confirm('Kosongkan semua data CV?'))return;fields.forEach(id=>document.getElementById(id).value='');update()}
+try{const saved=JSON.parse(localStorage.getItem('bloomcv-data')||'null');if(saved)fields.forEach(id=>{if(saved[id]!==undefined)document.getElementById(id).value=saved[id]})}catch(e){}
+update();
+</script>
+</body>
+</html>
